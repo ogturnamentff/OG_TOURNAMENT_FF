@@ -1,44 +1,392 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>OG Tournament FF</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      background-color: #0f0f0f;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background: linear-gradient(90deg, #ff0000, #ff9900);
-      padding: 15px;
-      font-size: 22px;
-      font-weight: bold;
-    }
-    .content {
-      margin-top: 40px;
-    }
-    .btn {
-      background-color: #ff4500;
-      padding: 10px 20px;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+    :root{--accent:#FACC15;--bg:#0f1724;--card:#0b1220;--text:#f8fafc}
+    *{box-sizing:border-box}body{font-family:Poppins,system-ui,Arial;background:linear-gradient(180deg,#020617,#071029);color:var(--text);margin:0;padding:20px}
+    .container{max-width:900px;margin:0 auto}
+    header{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    .logo{width:68px;height:68px;border-radius:8px;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    h1{font-size:1.25rem;margin:0}
+    .top-right{margin-left:auto;text-align:right;font-size:0.9rem;color:#cbd5e1}
+    .card{background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.6);margin-bottom:14px}
+    label{display:block;font-size:0.85rem;color:#cbd5e1;margin-bottom:6px}
+    input[type="text"],input[type="email"],input[type="password"],textarea{width:100%;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);color:var(--text);outline:none}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    button{background:linear-gradient(90deg,#FACC15,#FBBF24);border:none;padding:10px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    .muted{color:#93c5fd;font-size:0.86rem}
+    .center{text-align:center}
+    .small{font-size:0.85rem;color:#94a3b8}
+    .nav{display:flex;gap:8px;margin-bottom:12px}
+    .nav button{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text);padding:8px 10px;border-radius:8px}
+    .list{margin-top:8px}
+    .success{background:linear-gradient(90deg,#16a34a,#47c469);padding:8px;border-radius:8px;color:white}
+    a.whats{color:var(--text);text-decoration:none;background:#1f2937;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+    footer{margin-top:18px;text-align:center;color:#94a3b8;font-size:0.85rem}
   </style>
 </head>
 <body>
-  <header>🔥 OG TOURNAMENT FF 🔥</header>
-  <div class="content">
-    <h2>Welcome to OG Tournament!</h2>
-    <p>Join exciting Free Fire tournaments and win real prizes 🏆</p>
-    <a class="btn" href="https://t.me/og_tournament_ff" target="_blank">Join Telegram</a>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <!-- Replace "og_logo.png" with your actual logo file name or URL -->
+        <img id="siteLogo" src="og_logo.png" alt="OG Tournament FF Logo" onerror="this.src='https://via.placeholder.com/150/FFB400/000000?text=OG'">
+      </div>
+      <div>
+        <h1>OG Tournament FF</h1>
+        <div class="small muted">Free Fire tournaments • Join & Win prizes</div>
+      </div>
+      <div class="top-right">
+        <div id="userGreeting">Guest</div>
+        <div class="small">Contact: <a class="whats" href="https://wa.me/919423291979" target="_blank">WhatsApp • 9423291979</a></div>
+      </div>
+    </header>
+
+    <div class="nav">
+      <button onclick="showSection('home')">Home</button>
+      <button onclick="showSection('create')">Create Tournament</button>
+      <button onclick="showSection('join')">Join</button>
+      <button onclick="showSection('profile')">Profile</button>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="section card">
+      <h3>Welcome to OG Tournament FF</h3>
+      <p class="small">Host matches, accept entries, and manage results easily. Login / Signup below to manage your account.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px" class="card">
+          <h4 style="margin:0 0 8px 0">Login</h4>
+          <label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com">
+          <label>Password</label><input id="loginPassword" type="password" placeholder="password">
+          <div style="margin-top:10px;display:flex;gap:8px;">
+            <button onclick="login()">Login</button>
+            <button onclick="showSection('signup')" style="background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04)">Sign up</button>
+          </div>
+          <div id="loginMsg" class="small" style="margin-top:8px"></div>
+        </div>
+
+        <div style="flex:1;min-width:220px" class="card">
+          <h4 style="margin:0 0 8px 0">Quick Info</h4>
+          <p class="small">Entry fee & prizes can be set while creating a tournament. Players can join by submitting their Free Fire UID.</p>
+          <p class="small">This site uses your Firebase project (<strong>og-tournament-ff</strong>).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signup" class="section card" style="display:none">
+      <h3>Create Account</h3>
+      <label>Display Name</label><input id="signupName" type="text" placeholder="Your name or team">
+      <label>Email</label><input id="signupEmail" type="email" placeholder="you@example.com">
+      <label>Password</label><input id="signupPassword" type="password" placeholder="min 6 chars">
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button onclick="signup()">Create Account</button>
+        <button onclick="showSection('home')" style="background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.04)">Cancel</button>
+      </div>
+      <div id="signupMsg" class="small" style="margin-top:8px"></div>
+    </div>
+
+    <!-- CREATE TOURNAMENT -->
+    <div id="create" class="section card" style="display:none">
+      <h3>Create Tournament (Admin)</h3>
+      <div class="small">Only logged-in users can create tournaments. Creator becomes tournament admin for that event.</div>
+      <label>Tournament Title</label><input id="tTitle" type="text" placeholder="Example: OG Weekly Cup">
+      <div class="row" style="margin-top:8px">
+        <div class="col">
+          <label>Entry Fee (₹)</label><input id="tFee" type="text" placeholder="0 for free">
+        </div>
+        <div class="col">
+          <label>Max Players</label><input id="tSlots" type="text" placeholder="48">
+        </div>
+      </div>
+      <label>Prizes (example: 1st 200, 2nd 100, 3rd 50)</label><input id="tPrizes" type="text" placeholder="1st 200,2nd 100,3rd 50">
+      <label>Start time (optional)</label><input id="tStart" type="text" placeholder="e.g. 2025-11-02 20:00">
+      <div style="margin-top:10px">
+        <button onclick="createTournament()">Create Tournament</button>
+      </div>
+      <div id="createMsg" class="small" style="margin-top:8px"></div>
+    </div>
+
+    <!-- JOIN -->
+    <div id="join" class="section card" style="display:none">
+      <h3>Join Tournament</h3>
+      <label>Select Tournament ID</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="tSelect" style="flex:1"></select>
+        <button onclick="loadTournaments()">Refresh</button>
+      </div>
+      <label style="margin-top:10px">Your Free Fire UID</label>
+      <input id="playerUid" type="text" placeholder="Enter your UID">
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button onclick="joinTournament()">Join Now</button>
+        <a class="whats" target="_blank" href="https://wa.me/919423291979">Need Help (WhatsApp)</a>
+      </div>
+      <div id="joinMsg" class="small" style="margin-top:8px"></div>
+
+      <div class="list" id="entriesList"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profile" class="section card" style="display:none">
+      <h3>Your Profile</h3>
+      <div class="small">Manage your account & view joined tournaments.</div>
+      <div style="margin-top:10px">
+        <div><strong id="profName">-</strong> (<span id="profEmail">-</span>)</div>
+        <div style="margin-top:8px">
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <h4>Joined Matches</h4>
+        <div id="myJoined"></div>
+      </div>
+    </div>
+
+    <footer class="small">Made with ❤️ • OG Tournament FF • Contact: <a class="whats" href="https://wa.me/919423291979" target="_blank">9423291979</a></footer>
   </div>
+
+  <!-- Firebase SDKs (modular) -->
+  <script type="module">
+    // --- YOUR FIREBASE CONFIG (FROM YOUR CONSOLE) ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyALpXcfzo9TnJoNAMiLBMqhEwz6Xwd_k9c",
+      authDomain: "og-tournament-ff.firebaseapp.com",
+      databaseURL: "https://og-tournament-ff-default-rtdb.firebaseio.com",
+      projectId: "og-tournament-ff",
+      storageBucket: "og-tournament-ff.firebasestorage.app",
+      messagingSenderId: "155337138051",
+      appId: "1:155337138051:web:272482afe69c5e5346a0b6",
+      measurementId: "G-1DER368CJP"
+    };
+
+    // Import firebase modules from CDN
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    import { getDatabase, ref, set, push, get, child, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // Simple UI helpers
+    function showSection(id){
+      document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+      const el = document.getElementById(id);
+      if(el) el.style.display = 'block';
+      if(id === 'home') loadTournaments();
+      if(id === 'profile') loadProfile();
+    }
+    // initial
+    showSection('home');
+
+    // AUTH: signup/login/logout
+    async function signup(){
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const pass = document.getElementById('signupPassword').value;
+      const msg = document.getElementById('signupMsg');
+      msg.textContent = '';
+      if(!email||!pass) { msg.textContent = 'Fill email & password'; return; }
+      try{
+        const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+        // update display name
+        await updateProfile(userCred.user, { displayName: name || email.split('@')[0] });
+        // create profile in DB
+        await set(ref(db, `users/${userCred.user.uid}`), {
+          uid: userCred.user.uid,
+          displayName: userCred.user.displayName || name || '',
+          email: email,
+          createdAt: Date.now()
+        });
+        msg.textContent = 'Account created. Logged in.';
+        showSection('home');
+      } catch(err){
+        msg.textContent = 'Error: ' + (err.message || err.code);
+      }
+    }
+
+    async function login(){
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const msg = document.getElementById('loginMsg');
+      msg.textContent = '';
+      if(!email||!pass){ msg.textContent='Enter email & password'; return; }
+      try{
+        await signInWithEmailAndPassword(auth, email, pass);
+        msg.textContent = 'Logged in';
+        showSection('home');
+      } catch(err){
+        msg.textContent = 'Login failed: ' + (err.message||err.code);
+      }
+    }
+
+    async function logout(){
+      try{ await signOut(auth); alert('Logged out'); showSection('home'); }
+      catch(e){ alert('Logout error'); }
+    }
+
+    // Auth state change -> update UI
+    onAuthStateChanged(auth, user => {
+      const greeting = document.getElementById('userGreeting');
+      if(user){
+        greeting.textContent = user.displayName ? user.displayName.split(' ')[0] : (user.email||'User');
+      } else {
+        greeting.textContent = 'Guest';
+      }
+    });
+
+    // Tournaments: create, list, join
+    async function createTournament(){
+      const title = document.getElementById('tTitle').value.trim();
+      const fee = parseFloat(document.getElementById('tFee').value) || 0;
+      const slots = parseInt(document.getElementById('tSlots').value) || 48;
+      const prizes = document.getElementById('tPrizes').value.trim();
+      const start = document.getElementById('tStart').value.trim();
+      const msg = document.getElementById('createMsg'); msg.textContent = '';
+
+      const user = auth.currentUser;
+      if(!user){ msg.textContent = 'Login to create tournaments.'; return; }
+      if(!title){ msg.textContent = 'Title required'; return; }
+
+      try {
+        const newRef = push(ref(db, 'tournaments'));
+        const tid = newRef.key;
+        await set(newRef, {
+          id: tid,
+          title,
+          fee,
+          slots,
+          prizes,
+          start,
+          createdBy: user.uid,
+          createdAt: Date.now()
+        });
+        msg.textContent = 'Tournament created: ' + tid;
+        loadTournaments();
+      } catch(err){
+        msg.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function loadTournaments(){
+      const sel = document.getElementById('tSelect');
+      sel.innerHTML = '';
+      const list = document.getElementById('entriesList');
+      list.innerHTML = '';
+
+      try {
+        const snap = await get(ref(db, 'tournaments'));
+        if(!snap.exists()){
+          sel.innerHTML = '<option value="">No tournaments</option>';
+          return;
+        }
+        const data = snap.val();
+        for(const k of Object.keys(data)){
+          const t = data[k];
+          const opt = document.createElement('option');
+          opt.value = t.id;
+          opt.textContent = `${t.title} (${t.id})`;
+          sel.appendChild(opt);
+        }
+      } catch(err){
+        console.error('Load tournaments error', err);
+      }
+    }
+
+    async function joinTournament(){
+      const tid = document.getElementById('tSelect').value;
+      const uid = document.getElementById('playerUid').value.trim();
+      const msg = document.getElementById('joinMsg'); msg.textContent='';
+      const user = auth.currentUser;
+
+      if(!tid){ msg.textContent = 'Select tournament'; return; }
+      if(!uid){ msg.textContent = 'Enter your Free Fire UID'; return; }
+
+      try {
+        // push entry under tournaments/{tid}/entries
+        const entryRef = push(ref(db, `tournaments/${tid}/entries`));
+        await set(entryRef, {
+          id: entryRef.key,
+          playerUid: uid,
+          createdBy: user ? user.uid : null,
+          createdAt: Date.now()
+        });
+        msg.textContent = 'Joined successfully!';
+        listEntries(tid);
+      } catch(err){
+        msg.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    // show entries for selected tournament
+    function listEntries(tid){
+      const container = document.getElementById('entriesList');
+      container.innerHTML = '';
+      if(!tid) return;
+      const entriesRef = ref(db, `tournaments/${tid}/entries`);
+      onValue(entriesRef, snap => {
+        container.innerHTML = '<h4 class="small">Entries</h4>';
+        if(!snap.exists()){ container.innerHTML += '<div class="small">No entries yet.</div>'; return; }
+        const val = snap.val();
+        const keys = Object.keys(val||{});
+        keys.forEach(k => {
+          const e = val[k];
+          const div = document.createElement('div');
+          div.className = 'card small';
+          div.style.marginTop = '8px';
+          div.innerHTML = `<strong>UID:</strong> ${e.playerUid} <span class="small muted">(${new Date(e.createdAt).toLocaleString()})</span>`;
+          container.appendChild(div);
+        });
+      });
+    }
+
+    // profile -> show joined for current user (simple)
+    async function loadProfile(){
+      const user = auth.currentUser;
+      document.getElementById('profName').textContent = user ? (user.displayName||user.email) : '-';
+      document.getElementById('profEmail').textContent = user ? (user.email||'-') : '-';
+      const myJoined = document.getElementById('myJoined'); myJoined.innerHTML = '';
+      if(!user) { myJoined.innerHTML = '<div class="small">Login to view your joins.</div>'; return; }
+      try {
+        const snap = await get(ref(db, 'tournaments'));
+        if(!snap.exists()){ myJoined.innerHTML = '<div class="small">No tournaments</div>'; return; }
+        const data = snap.val();
+        // search entries where createdBy == user.uid
+        let found = false;
+        for(const tid of Object.keys(data)){
+          const eSnap = await get(ref(db, `tournaments/${tid}/entries`));
+          if(!eSnap.exists()) continue;
+          const entries = eSnap.val();
+          for(const k of Object.keys(entries)){
+            const ent = entries[k];
+            if(ent.createdBy === user.uid){
+              found = true;
+              const d = document.createElement('div');
+              d.className = 'card small';
+              d.style.marginTop = '8px';
+              d.innerHTML = `<strong>${data[tid].title}</strong><div class="small">UID: ${ent.playerUid}</div>`;
+              myJoined.appendChild(d);
+            }
+          }
+        }
+        if(!found) myJoined.innerHTML = '<div class="small">You have not joined any tournaments yet.</div>';
+      } catch(err){
+        myJoined.innerHTML = 'Error loading joined list';
+      }
+    }
+
+    // On tournament select change -> list entries
+    document.getElementById('tSelect').addEventListener('change', (e) => { listEntries(e.target.value); });
+
+    // Load tournaments at start
+    setTimeout(loadTournaments, 800);
+  </script>
 </body>
-</html>
+        </html>
